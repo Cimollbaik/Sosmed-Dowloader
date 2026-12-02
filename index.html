@@ -1,0 +1,34 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unduhin</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,system-ui,sans-serif;background:radial-gradient(circle at 20% 0,#3b1d6e,#0d0b1a 60%);color:#f4f2ff;padding:32px 16px}
+main{max-width:480px;margin:auto}h1{font-size:34px;margin:0 0 4px}p{opacity:.75}
+.card{background:#ffffff12;border:1px solid #ffffff22;border-radius:20px;padding:16px;margin-top:16px}
+input,select,button,a.btn{width:100%;font-size:16px;padding:14px;border-radius:12px;border:1px solid #ffffff33;background:#17132b;color:inherit;margin-top:10px}
+button,a.btn{background:linear-gradient(90deg,#8b5cf6,#ec4899);border:0;font-weight:700;display:block;text-align:center;text-decoration:none}
+button:disabled{opacity:.5}img{width:100%;border-radius:12px}[hidden]{display:none!important}
+.tabs{display:flex;gap:8px}.tabs button{background:#17132b}.tabs button.on{background:#7c3aed}label{display:block;margin-top:12px;font-size:13px;opacity:.7}
+</style></head><body><main>
+<h1>🎧 Unduhin</h1><p>Tempel link, pilih format dan kualitas.</p>
+<div class="card"><input id="url" type="url" placeholder="https://..."><button id="cek">Baca link</button><p id="msg" role="status"></p></div>
+<div class="card" id="hasil" hidden><img id="thumb" alt=""><h3 id="judul"></h3>
+<div class="tabs"><button id="tA" class="on">🎵 Audio</button><button id="tV">🎬 Video</button></div>
+<label for="fmt">Format</label><select id="fmt"></select>
+<label for="q">Kualitas</label><select id="q"></select>
+<a class="btn" id="dl">⬇️ Unduh</a><p id="tip"></p></div>
+<p>Unduh hanya konten milikmu, berlisensi bebas, atau yang sudah diizinkan pemiliknya.</p>
+</main><script>
+const $=i=>document.getElementById(i);let link='',qs=[],audio=true;
+const opt=(el,list)=>el.replaceChildren(...list.map(([v,t])=>new Option(t,v)));
+function mode(a){audio=a;$('tA').className=a?'on':'';$('tV').className=a?'':'on';
+ opt($('fmt'),a?[['m4a','M4A (AAC), paling cocok iOS'],['mp3','MP3'],['wav','WAV (file besar)']]:[['mp4','MP4, paling cocok iOS'],['mov','MOV'],['mkv','MKV (tidak diputar app bawaan iOS)']]);quality()}
+function quality(){const f=$('fmt').value;
+ opt($('q'),audio?(f=='wav'?[['best','Tanpa kompresi tambahan']]:[['320','320 kbps'],['256','256 kbps'],['192','192 kbps'],['128','128 kbps (hemat)']]):[['best','Terbaik'],...qs.map(q=>[q,q+'p'])]);update()}
+function update(){$('dl').href='/api/download?'+new URLSearchParams({url:link,format:$('fmt').value,quality:$('q').value})}
+$('tA').onclick=()=>mode(true);$('tV').onclick=()=>mode(false);$('fmt').onchange=quality;$('q').onchange=update;
+$('dl').onclick=()=>$('tip').textContent='Sedang diproses, tunggu sampai Safari menampilkan unduhan. File ada di app Files > Downloads.';
+$('cek').onclick=async()=>{const u=$('url').value.trim();$('cek').disabled=true;$('hasil').hidden=true;$('msg').textContent='Membaca link...';
+ try{const r=await fetch('/api/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u})});const d=await r.json();if(!r.ok)throw Error(d.error);
+ link=u;qs=d.qualities;$('judul').textContent=d.title;$('thumb').src=d.thumbnail||'';$('thumb').hidden=!d.thumbnail;$('hasil').hidden=false;$('msg').textContent='';mode(true)}
+ catch(e){$('msg').textContent=e.message}$('cek').disabled=false};
+</script></body></html>
