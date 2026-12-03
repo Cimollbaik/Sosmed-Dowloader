@@ -45,17 +45,42 @@ html{background:#0a4f8c}body{background:linear-gradient(#bfeaff,#eefbff 65%);iso
 .sites i{background:#e6f6ff}#msg.err{color:#b42318}
 footer{color:#fff;background:#08385fcc;border-radius:14px;padding:10px 14px}
 @media(prefers-reduced-motion:reduce){.sea path,.bub b{animation:none}}
+
+#dur{color:#fff}
+.hero h1 em{font-style:normal;display:inline-block;animation:rise .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*.09s)}
+.hero h1 span{display:inline-block;background:linear-gradient(90deg,#0b84d8,#19c5e8,#0b84d8);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.hero p,header{animation:rise .7s .35s both}.card{animation:rise .7s .2s both}
+.logo{animation:bob 3s ease-in-out infinite}
+button,.main{transition:transform .18s cubic-bezier(.3,1.8,.5,1),box-shadow .2s,background-color .2s}
+button:active,.main:active{transform:scale(.93)}
+@media(hover:hover){button:hover,.main:hover{transform:translateY(-3px)}}
+.main{position:relative;overflow:hidden}.main::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff6,transparent);animation:sweep 3.2s ease-in-out infinite}
+.seg .on,.chips .on{animation:pop .35s}
+.sites i{animation:bob 3s ease-in-out infinite}.sites i:nth-child(2){animation-delay:.2s}.sites i:nth-child(3){animation-delay:.4s}.sites i:nth-child(4){animation-delay:.6s}.sites i:nth-child(5){animation-delay:.8s}
+h2,#who,h3,footer,#tip{animation:rise .5s .15s both}
+.name{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 14px 4px 4px;color:var(--dim)}.name:focus-within{border-color:var(--acc)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes shine{to{background-position:-200%}}@keyframes bob{50%{transform:translateY(-4px)}}@keyframes pop{50%{transform:scale(1.07)}}@keyframes sweep{55%,100%{left:130%}}
+/* Mode iPad / layar lebar */
+@media(min-width:700px){
+ body{padding:32px 32px 40px}main{max-width:1100px}header{font-size:26px}.logo{width:52px;height:52px;font-size:30px}
+ .top{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;min-height:46vh}
+ .hero h1{font-size:clamp(44px,5.6vw,66px)}.hero p{font-size:19px}.top .card{padding:20px}
+ #hasil{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;padding:22px;align-items:start}#hasil[hidden]{display:none}
+ .media{height:340px}h2{font-size:21px}.right .seg{margin-top:0}
+ .sea{height:30vh}.sun{width:120px;height:120px;right:48px;top:36px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div class="sun"></div><svg class="sea" viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true"><path style="animation-duration:14s" fill="#5cc8ee" d="M0 80 q100 -50 200 0 t200 0 q100 -50 200 0 t200 0 q100 -50 200 0 t200 0 V320H0Z"/><path style="animation-duration:11s" fill="#2a9fd8" d="M0 140 q100 44 200 0 t200 0 q100 44 200 0 t200 0 q100 44 200 0 t200 0 V320H0Z"/><path style="animation-duration:9s" fill="#1273b8" d="M0 205 q100 -40 200 0 t200 0 q100 -40 200 0 t200 0 q100 -40 200 0 t200 0 V320H0Z"/><path style="animation-duration:7s" fill="#0a4f8c" d="M0 265 q100 32 200 0 t200 0 q100 32 200 0 t200 0 q100 32 200 0 t200 0 V320H0Z"/></svg><div class="bub" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><main>
 <header><div class="logo">🌊</div>Klipo</header>
-<h1>Tempel link,<br><span>klipnya</span> jadi milikmu.</h1><p>Video dan suara, langsung dari Safari.</p>
+<div class="top"><div class="hero"><h1><em style="--i:0">Tempel</em> <em style="--i:1">link,</em><br><em style="--i:2"><span>klipnya</span></em> <em style="--i:3">jadi</em> <em style="--i:4">milikmu.</em></h1><p>Video dan suara, langsung dari Safari.</p></div>
 <form class="card" id="form"><div class="field"><input id="url" type="url" inputmode="url" placeholder="Tempel link di sini" aria-label="Link video" required><button type="button" id="paste">Tempel</button></div>
 <button class="main" id="cek">Baca link</button><p id="msg" role="status"></p>
-<div class="sites"><i>YouTube</i><i>TikTok</i><i>Instagram</i><i>X</i><i>Facebook</i></div></form>
-<section class="card" id="hasil" hidden><div class="media" id="media"><img id="thumb" alt=""><span id="dur"></span></div>
-<h2 id="judul"></h2><p id="who"></p>
+<div class="sites"><i>YouTube</i><i>TikTok</i><i>Instagram</i><i>X</i><i>Facebook</i></div></form></div>
+<section class="card" id="hasil" hidden><div class="left"><div class="media" id="media"><img id="thumb" alt=""><span id="dur"></span></div>
+<h2 id="judul"></h2><p id="who"></p></div><div class="right">
 <div class="seg"><button id="tA">🎵 Audio</button><button id="tV">🎬 Video</button></div>
 <h3>Format</h3><div class="chips" id="fmt"></div><h3>Kualitas</h3><div class="chips" id="q"></div>
-<a class="main" id="dl"></a><p id="tip"></p></section>
+<h3>Nama file</h3><label class="name"><input id="nama" maxlength="30" aria-label="Nama file"><span id="ext"></span></label><a class="main" id="dl"></a><p id="tip"></p></div></section>
 <footer>Unduh hanya konten milikmu atau yang sudah diizinkan pemiliknya.</footer>
 </main><script>
 const $=i=>document.getElementById(i);let link='',qs=[],audio=true,fmt,q;
@@ -65,7 +90,10 @@ function draw(){$('tA').className=audio?'on':'';$('tV').className=audio?'':'on';
  const Q=audio?(fmt=='wav'?[['best','Asli','tanpa bitrate']]:[['320','320','kbps'],['256','256','kbps'],['192','192','kbps'],['128','128','hemat']]):[['best','Terbaik','otomatis'],...qs.map(v=>[v,v+'p',v>=1080?'tajam':'ringan'])];
  if(!Q.some(x=>x[0]===q))q=Q[0][0];
  chips('fmt',F,fmt,v=>{fmt=v;draw()});chips('q',Q,q,v=>{q=v;draw()});
- $('dl').href='/api/download?'+new URLSearchParams({url:link,format:fmt,quality:q});$('dl').textContent='🌊 Unduh '+fmt.toUpperCase();$('tip').textContent=''}
+ href();$('ext').textContent='.'+fmt;$('dl').textContent='🌊 Unduh '+fmt.toUpperCase();$('tip').textContent=''}
+function href(){$('dl').href='/api/download?'+new URLSearchParams({url:link,format:fmt,quality:q,name:$('nama').value})}
+const pendek=t=>(t||'').replace(/#\S+/g,'').replace(/[^\p{L}\p{N} ]/gu,' ').trim().split(/\s+/).slice(0,3).join('_').slice(0,24)||'klipo';
+$('nama').oninput=href;
 function mode(a){audio=a;fmt=a?'m4a':'mp4';q=a?'192':'best';draw()}
 $('tA').onclick=()=>mode(true);$('tV').onclick=()=>mode(false);
 $('dl').onclick=()=>$('tip').textContent='Sedang diproses. Tunggu notifikasi unduhan Safari, lalu cek Files › Downloads.';
@@ -74,7 +102,7 @@ const say=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'err':''};
 $('form').onsubmit=async e=>{e.preventDefault();const u=$('url').value.trim();$('cek').disabled=true;$('cek').textContent='Membaca...';$('hasil').hidden=true;say('');
  try{const r=await fetch('/api/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u})});
  const d=await r.json().catch(()=>{throw Error('Server tidak merespons. Cek apakah Codespace masih menyala.')});if(!r.ok)throw Error(d.error);
- link=u;qs=d.qualities;$('judul').textContent=d.title||'Tanpa judul';$('who').textContent=d.uploader||'';
+ link=u;qs=d.qualities;$('nama').value=pendek(d.title);$('judul').textContent=d.title||'Tanpa judul';$('who').textContent=d.uploader||'';
  $('media').hidden=!d.thumbnail;$('thumb').src=d.thumbnail||'';const s=Math.round(d.duration||0);$('dur').hidden=!s;$('dur').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
  $('hasil').hidden=false;mode(true);$('hasil').scrollIntoView({behavior:'smooth'})}catch(x){say(x.message,true)}
  $('cek').disabled=false;$('cek').textContent='Baca link'};
