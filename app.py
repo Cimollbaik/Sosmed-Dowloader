@@ -35,6 +35,10 @@ def custom_name(text):
 
 
 def error(msg, code=400):
+    msg = re.sub(r"\x1b\[[0-9;]*m", "", msg)
+    if "not a bot" in msg:
+        msg = ("YouTube sedang menolak server ini (cek anti-bot). "
+               "Coba lagi nanti, atau jalankan Klipo di komputer sendiri.")
     return jsonify(error=msg), code
 
 
