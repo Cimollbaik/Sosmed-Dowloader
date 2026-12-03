@@ -1,3 +1,4 @@
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -22,6 +23,15 @@ def valid_url(url):
     host = (p.hostname or "").lower()
     return p.scheme in ("http", "https") and any(
         host == d or host.endswith("." + d) for d in ALLOWED)
+
+
+def short_name(text):
+    words = re.sub(r"#\S+", "", text)
+    return "_".join(re.findall(r"[^\W_]+", words)[:3])[:30] or "klipo"
+
+
+def custom_name(text):
+    return re.sub(r"[^\w-]+", "_", text).strip("_")[:30]
 
 
 def error(msg, code=400):
@@ -75,7 +85,7 @@ def download():
         h = f"[height<={q}]" if q in VIDEO_Q else ""
         opts["format"] = f"bv*{h}+ba/b{h}/b"
         # utamakan H.264 + AAC agar bisa diputar di iPhone
-        opts["format_sort"] = ["res", "vcodec:h264", "acodec:aac"]
+        opts["format_sort"] = ["res", "vcodec:h264", "acodec:aac", "abr"]
         opts["merge_output_format"] = "mkv" if fmt == "mkv" else "mp4"
         if fmt != "mkv":
             opts["postprocessors"] = [{"key": "FFmpegVideoRemuxer", "preferedformat": fmt}]
@@ -92,7 +102,8 @@ def download():
         # H.264 belum tentu tersedia di resolusi tinggi: ubah kalau perlu
         if fmt in ("mp4", "mov"):
             out = ensure_ios(out)
-        res = send_file(out, as_attachment=True, download_name=files[0].name)
+        name = custom_name(request.args.get("name", "")) or short_name(files[0].stem)
+        res = send_file(out, as_attachment=True, download_name=f"{name}.{fmt}")
         res.call_on_close(lambda: shutil.rmtree(tmp, ignore_errors=True))
         return res
     except Exception as e:
